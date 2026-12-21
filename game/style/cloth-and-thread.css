@@ -1,0 +1,12 @@
+@font-face { font-family: Barlow; font-weight: 500; src: url(../vendor/fonts/barlow-semi-condensed-latin-500-normal.woff2); }
+@font-face { font-family: Barlow; font-weight: 700; src: url(../vendor/fonts/barlow-semi-condensed-latin-700-normal.woff2); }
+:root { --red: #ff3b44; --thread: #e0202b; --linen: #efe6d3; --worn: #b3ac9c; --faint: #7d8185; --ink: #07090c; --cold: #9fbccd; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--ink); color: var(--linen); font: 500 17px/1.25 Barlow, sans-serif; user-select: none; }
+#house { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: 0; }
+#edges { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 62% at 50% 50%, transparent 55%, rgba(3, 4, 6, .82) 100%); }
+b { font-weight: 700; }
+canvas { image-rendering: auto; }
+kbd { font: 700 15px/1 Barlow, sans-serif; color: var(--ink); background: var(--linen); border-radius: 3px; padding: 3px 7px; text-shadow: none; }
+button { font: 700 20px/1 Barlow, sans-serif; color: var(--linen); background: none; border: 0; cursor: pointer; }
+button:focus-visible { outline: 2px dashed var(--linen); outline-offset: 4px; }

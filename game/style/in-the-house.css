@@ -1,0 +1,47 @@
+#hud, #labels { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 0 6px #000, 0 1px 2px #000; }
+#hud > div { position: absolute; }
+#hud .title { left: 26px; top: 20px; }
+#hud .title p { font: 700 25px/1.1 Barlow, sans-serif; margin-top: 9px; }
+#hud .title em { font-style: normal; color: var(--red); }
+#hud .title small { display: block; font: 500 17px/1.3 Barlow, sans-serif; color: var(--worn); margin-top: 5px; }
+#hud h3 { font: 700 14px/1 Barlow, sans-serif; letter-spacing: .02em; color: var(--worn); margin-bottom: 8px; }
+#hud .moves, #hud .learned { background: radial-gradient(ellipse at 60% 50%, rgba(5, 7, 10, .82) 30%, transparent 72%); box-shadow: 0 0 0 26px transparent; }
+#hud .moves { right: 26px; top: 22px; width: 268px; }
+#hud .moves div { padding: 5px 0 6px 12px; border-left: 3px solid #4a4f54; margin-bottom: 6px; color: var(--worn); font-size: 17px; line-height: 1.15; }
+#hud .moves div b { display: block; color: var(--linen); font-size: 19px; }
+#hud .moves .good { border-color: var(--thread); color: var(--linen); }
+#hud .moves .good b { color: var(--red); font-size: 23px; }
+#hud .learned { right: 26px; bottom: 128px; width: 268px; }
+#hud .learned p { display: flex; justify-content: space-between; align-items: center; font-size: 17px; line-height: 1.32; color: var(--worn); }
+#hud .learned p.known { color: var(--linen); }
+#hud .learned i { font: 700 19px/1 Barlow, sans-serif; font-style: normal; letter-spacing: 3px; color: #4a4f54; }
+#hud .learned i u { text-decoration: none; color: var(--red); }
+#hud .names { left: 26px; top: 172px; }
+#hud .tape { display: block; width: 150px; margin-bottom: 8px; padding: 5px 0 6px; text-align: center; border: 2px dashed #54595d; color: var(--faint); font: 700 18px/1 Barlow, sans-serif; text-shadow: none; }
+#hud .tape.found { background: var(--linen); color: #a5121c; border: 2px dashed #b9ab8e; }
+#hud .reel { left: 22px; bottom: 44px; display: flex; align-items: center; gap: 12px; }
+#hud .reel b { display: block; font-size: 40px; line-height: .95; }
+#hud .reel span { color: var(--worn); font-size: 17px; }
+#hud .reel.low b { color: var(--red); }
+#hud .cells { left: 232px; bottom: 50px; }
+#hud .cells div { display: flex; gap: 4px; margin-bottom: 6px; }
+#hud .cells u { width: 21px; height: 34px; border: 2px solid var(--worn); border-radius: 3px; background: linear-gradient(0deg, #ffdfae var(--full), transparent var(--full)); }
+#hud .cells span { color: var(--worn); font-size: 17px; }
+#hud .her { left: 50%; bottom: 42px; width: 500px; margin-left: -250px; text-align: center; }
+#hud .her b { font-size: 30px; line-height: 1; display: block; }
+#hud .her.close b { color: var(--red); }
+#hud .her ol { list-style: none; padding: 0; margin-top: 9px; display: flex; justify-content: center; gap: 4px; }
+#hud .her li { width: 92px; padding-top: 5px; border-top: 4px solid #33383c; color: #7d8185; font-size: 16px; line-height: 1; }
+#hud .her li.on { color: var(--linen); border-color: var(--thread); font-weight: 700; }
+#hud .tools { right: 26px; bottom: 42px; text-align: right; width: 330px; line-height: 1.9; color: var(--worn); font-size: 16px; }
+#hud .tools span { white-space: nowrap; margin-left: 12px; }
+#hud .tools .none { opacity: .4; }
+#hud .foot { left: 0; right: 0; bottom: 9px; text-align: center; color: var(--worn); font-size: 16px; }
+#hud .said { left: 50%; bottom: 142px; width: 640px; margin-left: -320px; text-align: center; font: 500 25px/1.2 Barlow, sans-serif; transition: opacity .5s; }
+#labels span { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font: 700 19px/1.1 Barlow, sans-serif; text-align: center; padding: 3px 8px; }
+#labels .do { background: var(--thread); color: #fff; text-shadow: none; }
+#labels .nan { color: var(--red); font-size: 21px; }
+#labels .find { background: rgba(7, 9, 12, .8); }
+#labels small { display: block; font: 500 16px/1.1 Barlow, sans-serif; }
+#labels .nan small { color: var(--linen); }
+#labels i { display: block; height: 4px; background: var(--linen); margin-top: 4px; transform-origin: left; }

@@ -1,0 +1,6 @@
+[
+  { "name": "1-one-step-from-sewing-her-in.jpg", "query": "?shot=cover" },
+  { "name": "2-nan-at-the-door-through-idas-eyes.jpg", "query": "?shot=eyes" },
+  { "name": "3-sewn-in.jpg", "query": "?shot=sewn" },
+  { "name": "4-walked-out-and-stitched.jpg", "query": "?shot=out" }
+]
