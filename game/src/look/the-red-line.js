@@ -5,7 +5,7 @@ import { apart, between } from '../thread/straight-lines.js';
 import { inTheBeam } from '../light/the-torch-runs-down.js';
 import { RED } from './one-red-in-the-dark.js';
 
-const PIECES = 420, STEP = 0.5, HIP = 0.74;
+const PIECES = 900, STEP = 0.22, HIP = 0.74, UP = new THREE.Vector3(0, 1, 0);
 
 export class RedLine {
   constructor(scene) {
@@ -48,10 +48,10 @@ export class RedLine {
     for (let i = 0; i < points.length - 1; i++) {
       const a = points[i], b = points[i + 1], len = apart(a, b), n = Math.max(1, Math.ceil(len / STEP));
       const turn = Math.atan2(b.x - a.x, b.z - a.z);
-      this.q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn);
       for (let k = 0; k < n && this.n < PIECES; k++) {
-        const p = between(a, b, (k + 0.5) / n), at = s + ((k + 0.5) / n) * len, shake = shakeAt(at), shine = shineAt(p, at);
-        const place = new THREE.Vector3(p.x + Math.cos(turn) * shake, high + shake * 0.5, p.z - Math.sin(turn) * shake);
+        const p = between(a, b, (k + 0.5) / n), at = s + ((k + 0.5) / n) * len, shine = shineAt(p, at), one = shakeAt(s + (k / n) * len), two = shakeAt(s + ((k + 1) / n) * len), shake = (one + two) / 2;
+        this.q.setFromAxisAngle(UP, turn + Math.atan2(two - one, len / n));
+        const place = new THREE.Vector3(p.x + Math.cos(turn) * shake, high, p.z - Math.sin(turn) * shake);
         this.m.compose(place, this.q, new THREE.Vector3(thick, thick, len / n + 0.01));
         this.rods.setMatrixAt(this.n, this.m);
         this.rods.setColorAt(this.n, this.dim.copy(this.red).multiplyScalar(shine));

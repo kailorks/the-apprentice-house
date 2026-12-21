@@ -24,11 +24,12 @@ export class TorchLight {
     this.cone.visible = night.lit;
     this.cone.color.set(low ? '#e8a765' : '#ffdfae');
     this.cone.position.set(girl.x + fx * 0.3 - fz * 0.16, inside ? 1.2 : 1.05, girl.z + fz * 0.3 + fx * 0.16);
-    this.cone.target.position.set(girl.x + fx * 6, night.hard ? 0.95 : inside ? 0.85 : 0.35, girl.z + fz * 6);
+    this.cone.target.position.set(girl.x + fx * 6, night.hard ? 0.95 : inside ? 0.85 : 0.9, girl.z + fz * 6);
     this.cone.angle += (beam.half * 1.18 - this.cone.angle) * 0.35;
-    this.cone.intensity = (night.hard ? 150 : inside ? 46 : 62) * stutter;
+    this.cone.decay = inside ? 0.8 : 1.25;
+    this.cone.intensity = (inside ? (night.hard ? 40 : 19) : night.hard ? 170 : 80) * stutter;
     this.cone.distance = beam.far + 3.5;
-    this.dark.intensity = inside ? 0.42 : 1.35;
+    this.dark.intensity = inside ? 0.55 : 1.5;
     this.spill.position.set(girl.x + fx * 0.5, 1.5, girl.z + fz * 0.5);
     this.spill.intensity = (night.lit ? 2 : 0.9) * (inside ? 0.35 : 1);
   }

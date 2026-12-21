@@ -1,5 +1,6 @@
 // The camera's two places: above the house with its roof off, or behind Ida's own eyes.
 import * as THREE from '../../vendor/three.module.min.js';
+import { DustyBeam } from '../light/the-beam-in-the-dust.js';
 import { TorchLight } from '../light/a-cone-that-falls-off.js';
 import { IdaFigure } from './ida-with-the-bobbin.js';
 import { NanFigure } from './nan-half-seen.js';
@@ -41,6 +42,7 @@ export class Stage {
     this.nans = night.nans.map((n) => new NanFigure(n.order));
     this.scene.add(this.house, this.ida.all, ...this.nans.map((n) => n.all));
     this.torch = new TorchLight(this.scene);
+    this.beam = new DustyBeam(this.scene);
     this.line = new RedLine(this.scene);
     this.small = new SmallThings(this.scene, night);
     this.marks = new FloorMarks(this.scene, night.nans);
@@ -63,6 +65,7 @@ export class Stage {
     this.ida.follow(night, this.inside);
     this.nans.forEach((f, i) => f.follow(night, night.nans[i], time, dt));
     this.torch.follow(night, time, this.inside);
+    this.beam.follow(night, this.inside);
     this.line.draw(night, time, this.inside);
     this.small.draw(night, time);
     this.marks.draw(night, time, this.inside);
@@ -74,7 +77,7 @@ export class Stage {
   }
 
   fromAbove(girl, dt) {
-    const wish = this.look || { x: girl.x + Math.sin(girl.facing) * 1.5, z: girl.z + Math.cos(girl.facing) * 1.2, up: 14.6, back: 8.4 };
+    const wish = this.look || { x: girl.x + Math.sin(girl.facing) * 1.5, z: girl.z + Math.cos(girl.facing) * 1.2, up: 12.4, back: 9.4 };
     this.at ||= { ...wish };
     for (const k of Object.keys(wish)) this.at[k] += (wish[k] - this.at[k]) * (this.look ? 1 : Math.min(1, dt * 2.6));
     this.camera.position.set(this.at.x, this.at.up, this.at.z + this.at.back);

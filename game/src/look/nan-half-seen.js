@@ -6,7 +6,7 @@ import { RED } from './one-red-in-the-dark.js';
 
 const limbShape = new THREE.CylinderGeometry(0.5, 0.34, 1, 14).toNonIndexed();
 limbShape.setAttribute('color', new THREE.Float32BufferAttribute(new Array(limbShape.attributes.position.count * 3).fill(1), 3));
-const BONE = new THREE.MeshStandardMaterial({ color: '#8d8270', roughness: 0.95 });
+const BONE = new THREE.MeshStandardMaterial({ color: '#a3967f', roughness: 0.95 });
 const UP = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3();
 
 function limb(mesh, a, b, thick) {
@@ -18,7 +18,7 @@ function limb(mesh, a, b, thick) {
 
 // no face: a long head under muslin, sunk where the eyes should be, closed down the middle by somebody in a hurry
 function sewnShut() {
-  const head = new THREE.Group(), cloth = new THREE.MeshStandardMaterial({ color: '#968c78', roughness: 1, vertexColors: true, side: THREE.DoubleSide });
+  const head = new THREE.Group(), cloth = new THREE.MeshStandardMaterial({ color: '#aca08a', roughness: 1, vertexColors: true, side: THREE.DoubleSide });
   const g = new THREE.SphereGeometry(0.5, 48, 40), p = g.attributes.position, shade = [], v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
@@ -45,12 +45,12 @@ function sewnShut() {
   for (let i = 0; i < q.count; i++) {
     const a = Math.atan2(q.getX(i), q.getZ(i)), low = 0.36 - q.getY(i), ripple = 1 + Math.sin(a * 11) * 0.07 * low;
     q.setXYZ(i, q.getX(i) * ripple, q.getY(i) - Math.abs(Math.sin(a * 4)) * 0.07 * low, q.getZ(i) * ripple - low * 0.06);
-    pale.push(0.62, 0.62, 0.62);
+    pale.push(0.85, 0.85, 0.85);
   }
   veil.setAttribute('color', new THREE.Float32BufferAttribute(pale, 3));
   veil.computeVertexNormals();
   const hood = new THREE.Mesh(veil, cloth), crown = new THREE.Mesh(new THREE.SphereGeometry(0.155, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), hood.material);
-  crown.geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Array(crown.geometry.attributes.position.count * 3).fill(0.62), 3));
+  crown.geometry.setAttribute('color', new THREE.Float32BufferAttribute(new Array(crown.geometry.attributes.position.count * 3).fill(0.85), 3));
   hood.position.set(0, -0.02, -0.03);
   crown.position.set(0, 0.235, -0.02);
   for (const m of [face, hood, crown]) m.castShadow = m.receiveShadow = true;
@@ -113,7 +113,7 @@ export class NanFigure {
     this.body.rotation.z = sway * 0.035;
     this.wound.scale.set(1 + night.spent * 0.012, 1, 1 + night.spent * 0.012);
     this.head.rotation.set(mood === 'stopped' ? 0.5 : 0.18, Math.sin(time * 0.7) * 0.3, 0.3 + Math.sin(time * 0.43) * 0.12);
-    this.glow.intensity = night.pulse ? 1.6 * Math.min(1, night.pulse.shown) : mood === 'reach' ? 0.9 : 0.12;
+    this.glow.intensity = night.pulse ? 1.1 * Math.min(1, night.pulse.shown) : mood === 'reach' ? 0.9 : 0.12;
     for (const arm of this.arms) this.moveArm(arm, mood, nan, time);
   }
 

@@ -27,6 +27,7 @@ const set = (node, html) => { if (node.was !== html) node.innerHTML = node.was =
 
 export function drawHud(night, stage, sayings) {
   if (!hud.firstChild) return;
+  hud.classList.toggle('eyes', stage.inside);
   const left = night.threadLeft(), nan = night.nearestNan(), gap = night.gap(nan), mood = nan ? moodOf(night, nan) : 'asleep';
   set($('names'), `<h3>NAME TAPES</h3>${night.tapes.map((t) => `<span class="tape${night.found.includes(t) ? ' found' : ''}">${night.found.includes(t) ? t.name : 'still in the house'}</span>`).join('')}`);
   set($('moves'), `<h3>YOUR NEXT MOVE</h3>${yourNextMoves(night).map((m) => `<div class="${m.good ? 'good' : ''}"><b>${m.key || m.does}</b>${m.says}</div>`).join('')}`);

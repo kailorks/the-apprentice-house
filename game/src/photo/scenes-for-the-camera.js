@@ -10,7 +10,9 @@ import { followTheSteps } from './follow-the-written-steps.js';
 
 export function takeThePhotograph(asked, { stage, sayings }) {
   const scene = SCENES[asked.get('shot')] || JSON.parse(asked.get('scene')), night = new Night({ ...nightNumbered(scene.night), ...scene.card });
-  followTheSteps(night, scene, Number(asked.get('at')) || scene.at, (n) => { if (n.what !== 'learned') sayings.hear(n); });
+  const heard = [];
+  followTheSteps(night, scene, Number(asked.get('at')) || scene.at, (n) => { if (n.what !== 'learned') heard.push(n); });
+  for (const n of heard) if (night.time - n.time < 3.8) sayings.hear(n); // older words would have faded by now
   stage.set(night);
   scene.pose?.(night, stage);
   if (scene.face !== undefined) night.girl.facing = scene.face;

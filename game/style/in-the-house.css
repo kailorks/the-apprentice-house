@@ -45,3 +45,5 @@
 #labels small { display: block; font: 500 16px/1.1 Barlow, sans-serif; }
 #labels .nan small { color: var(--linen); }
 #labels i { display: block; height: 4px; background: var(--linen); margin-top: 4px; transform-origin: left; }
+/* behind her own eyes there is less to read and more to look at */
+#hud.eyes .learned, #hud.eyes .foot, #hud.eyes .title small { display: none; }

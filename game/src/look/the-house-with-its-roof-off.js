@@ -7,6 +7,7 @@ import { seededChance } from '../night/seeded-chance.js';
 import { Bench } from './carpenter.js';
 import { floorOf } from './floors-worn-by-feet.js';
 import { MAKERS } from './furniture-left-behind.js';
+import { boarding, wallpaper } from './wallpaper-nobody-has-changed.js';
 import { moonlight } from './moonlight-through-the-blinds.js';
 
 const TURN = [Math.PI, Math.PI / 2, 0, -Math.PI / 2];
@@ -70,14 +71,15 @@ function wallBoxes(house) {
 
 // each room keeps its own paper, with a dark dado below it
 function papered(house) {
-  const p = [], n = [], c = [], off = THICK / 2 + 0.004, tint = new THREE.Color();
-  const panel = (x0, z0, x1, z1, nx, nz, y0, y1, colour) => {
+  const paperSide = pile(), woodSide = pile(), off = THICK / 2 + 0.004, tint = new THREE.Color();
+  const panel = ({ p, n, c, uv }, x0, z0, x1, z1, nx, nz, y0, y1, colour) => {
     tint.set(colour);
     const a = [x0, y0, z0], b = [x1, y0, z1], d = [x1, y1, z1], e = [x0, y1, z0];
     for (const v of [a, b, d, a, d, e]) {
       p.push(...v);
       n.push(nx, 0, nz);
       c.push(tint.r, tint.g, tint.b);
+      uv.push((nx ? v[2] : v[0]) / 2, (v[1] * FULL) / 2.2);
     }
   };
   for (const r of house.rooms) for (const w of house.walls) {
@@ -87,21 +89,25 @@ function papered(house) {
       if (flat ? !(w.z0 < line && w.z1 > line) : !(w.x0 < line && w.x1 > line)) continue;
       const lo = flat ? Math.max(r.x0, w.x0) : Math.max(r.z0, w.z0), hi = flat ? Math.min(r.x1, w.x1) : Math.min(r.z1, w.z1);
       if (hi - lo < 0.02) continue;
-      const at = line + into * off, paper = ROOMS[r.kind].paper, lit = new THREE.Color(paper).multiplyScalar(2.3).getStyle();
-      const put = flat ? (y0, y1, col) => panel(lo, at, hi, at, 0, into, y0, y1, col) : (y0, y1, col) => panel(at, lo, at, hi, into, 0, y0, y1, col);
-      put(0, 0.34, '#4b3b2c');
-      put(0.34, 0.36, '#8a7355');
-      put(0.36, 1, lit);
+      const at = line + into * off, lit = new THREE.Color(ROOMS[r.kind].paper).multiplyScalar(3.1).getStyle();
+      const put = (side, y0, y1, col) => (flat ? panel(side, lo, at, hi, at, 0, into, y0, y1, col) : panel(side, at, lo, at, hi, into, 0, y0, y1, col));
+      put(woodSide, 0, 0.34, '#6a523c');
+      put(woodSide, 0.34, 0.36, '#a58c66');
+      put(paperSide, 0.36, 1, lit);
     }
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
-  const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide }));
-  mesh.receiveShadow = true;
-  return mesh;
+  const all = new THREE.Group();
+  for (const [side, map] of [[paperSide, wallpaper()], [woodSide, boarding()]]) {
+    const g = new THREE.BufferGeometry();
+    for (const [name, list, size] of [['position', side.p, 3], ['normal', side.n, 3], ['color', side.c, 3], ['uv', side.uv, 2]]) g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
+    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide }));
+    mesh.receiveShadow = true;
+    all.add(mesh);
+  }
+  return all;
 }
+
+const pile = () => ({ p: [], n: [], c: [], uv: [] });
 
 // the wall over each door, only there when you are standing under it
 function lintels(house) {
